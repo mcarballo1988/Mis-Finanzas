@@ -1,0 +1,22 @@
+MIS FINANZAS - app independiente (no necesita Claude)
+
+PROBARLA YA (solo en un dispositivo)
+  Abrí index.html con doble clic. Funciona sin conexión; los datos quedan en ese navegador.
+  Nota: abierta como archivo local el micrófono y la instalación pueden no funcionar. Para eso, publicala (abajo).
+
+INSTALARLA EN CELULAR Y PC (gratis)
+  1. Subí TODOS los archivos de esta carpeta a un hosting estático con https:
+     - Netlify Drop: entrá a app.netlify.com/drop y arrastrá la carpeta.
+     - o GitHub Pages / Cloudflare Pages.
+  2. Abrí la dirección que te den:
+     - Android (Chrome): menú ⋮ > Instalar app / Agregar a pantalla de inicio.
+     - iPhone (Safari): Compartir > Agregar a pantalla de inicio.
+     - PC (Chrome/Edge): ícono de instalar en la barra de direcciones.
+
+SINCRONIZAR ENTRE DISPOSITIVOS (cada cambio se refleja en ~10 segundos con la app abierta)
+  En la app: Ajustes > Sincronización entre dispositivos. Seguí los 5 pasos de "Cómo configurarlo"
+  (proyecto gratis en Supabase + script SQL). Los datos se cifran en tu dispositivo con tu clave antes de subirse.
+  Guardá la clave de sincronización: sin ella no se pueden descifrar los datos de la nube.
+
+RESPALDO
+  Ajustes > Respaldo: copiar o descargar un archivo .json, y restaurar desde ahí.
