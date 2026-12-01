@@ -14,7 +14,7 @@ main{max-width:820px;margin:0 auto;padding:14px 14px 110px}
 h1{font-size:21px;margin:0}h2{font-size:16px;margin:0 0 10px}
 .chip{font-size:12px;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:3px 10px;color:var(--mu)}
 .pager{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:4px;box-shadow:var(--sh)}
-.pager input{border:0;background:none;width:150px;text-align:center;font-weight:600;padding:6px}.pager button{border-radius:99px;width:34px;height:34px;padding:0}
+.pager input{border:0;background:var(--card)!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx);width:150px;text-align:center;font-weight:600;padding:6px}.pager input:-webkit-autofill,.pager input:focus{box-shadow:0 0 0 100px var(--card) inset;-webkit-text-fill-color:var(--tx)}.pager button{border-radius:99px;width:34px;height:34px;padding:0}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
 .hero{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;border:0}.hero .k{color:#ffffffcc}.hero .big{font-size:32px;font-weight:800;margin:2px 0 6px}
 .mini{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.mini div{background:#ffffff26;border-radius:12px;padding:8px 10px}.mini b{display:block;font-size:15px;word-break:break-word}
@@ -47,7 +47,7 @@ nav button{flex:1;border:0;background:none;font-size:11px;padding:6px 2px;color:
 </style></head><body>
 <div id="shell" style="display:none"><main>
 <div class="top"><div><h1>💰 Mis Finanzas</h1><span class="chip" id="st"></span></div>
-<div class="pager"><button id="pm" aria-label="Mes anterior">◀</button><input type="month" id="mon" aria-label="Mes"><button id="nm" aria-label="Mes siguiente">▶</button></div></div>
+<div class="pager"><button id="pm" aria-label="Mes anterior">◀</button><input type="month" id="mon" aria-label="Mes" autocomplete="off"><button id="nm" aria-label="Mes siguiente">▶</button></div></div>
 <div id="view"></div></main><nav id="nav"></nav><button class="p fab" id="fab" aria-label="Nuevo movimiento">＋</button></div>
 <div id="lk"></div><div id="toast" role="status"></div>
 <script>
