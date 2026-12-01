@@ -257,7 +257,7 @@ function mergeRemote(r){const del=Object.assign({},S.del);for(const k in(r.del||
  const mg=(a,b,p)=>{const m=new Map();[...(a||[]),...b].forEach(x=>{const o=m.get(x.id);if(!o||(x.u||0)>(o.u||0))m.set(x.id,x)});return[...m.values()].filter(x=>!((del[p+x.id]||0)>=(x.u||0)&&del[p+x.id]))};
  S.tx=mg(r.tx,S.tx,'t');S.goals=mg(r.goals,S.goals,'g');if((r.su||0)>(S.su||0)){S.bud=r.bud||{};if(r.rate>0)S.rate=r.rate;S.su=r.su}}
 async function syncNow(manual){if(!SC.url||!SC.anon||!SC.key||syncing)return;if(!manual&&navigator.onLine===false)return;syncing=true;status='syncing';paintSt();
- try{const id=await rowId(),base=SC.url.replace(/\/$/,'')+'/rest/v1/finanzas_sync',H={apikey:SC.anon,Authorization:'Bearer '+SC.anon,'Content-Type':'application/json'};
+ try{const id=await rowId(),base=SC.url.replace(/\/$/,'')+'/rest/v1/finanzas_sync',H=Object.assign({apikey:SC.anon,'Content-Type':'application/json'},SC.anon.startsWith('eyJ')?{Authorization:'Bearer '+SC.anon}:{});
   const r=await fetch(base+'?key=eq.'+id+'&select=data',{headers:H});if(!r.ok)throw new Error('HTTP '+r.status);const rows=await r.json();
   if(rows.length)mergeRemote(await dec(rows[0].data));
   const cur=JSON.stringify(payload());if(cur!==lastSent){const p=await fetch(base+'?on_conflict=key',{method:'POST',headers:Object.assign({Prefer:'resolution=merge-duplicates,return=minimal'},H),body:JSON.stringify({key:id,data:await enc(payload()),updated_at:new Date().toISOString()})});
